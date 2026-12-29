@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#08090d">
+  <title>Escape The Dark — أبو أسد</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/hud.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="game-canvas" aria-label="مشهد اللعبة"></canvas>
+    <div id="vignette"></div><div id="film-grain"></div><div id="damage-flash"></div>
+    <section id="hud" class="hidden">
+      <header class="hud-top">
+        <div class="brand">ESCAPE <b>THE DARK</b><small>أبو أسد • NIGHT SHIFT</small></div>
+        <div class="stats"><span id="timer">08:00</span><span id="stamina">STAMINA ▰▰▰▰▰</span></div>
+      </header>
+      <aside class="quest-panel"><div class="eyebrow">المهمة الحالية</div><h2 id="quest-title">استيقظ...</h2><p id="quest-description"></p><div id="quest-list"></div></aside>
+      <div id="crosshair">+</div><div id="interaction-prompt"></div>
+      <div class="bottom-hud"><span id="flashlight-state">F · الكشاف: مغلق</span><span id="danger-state">الهدوء لا يعني الأمان</span></div>
+      <div id="toast" role="status"></div>
+      <div id="mobile-controls" aria-label="أزرار التحكم">
+        <div id="touch-move" aria-label="عصا الحركة"><div id="touch-knob"></div></div>
+        <div class="touch-actions">
+          <button type="button" id="mobile-pause-button" class="touch-button" aria-label="إيقاف مؤقت">Ⅱ</button>
+          <button type="button" id="touch-interact" class="touch-button">تفاعل</button>
+          <button type="button" id="touch-flashlight" class="touch-button">كشاف</button>
+          <button type="button" id="touch-run" class="touch-button">ركض</button>
+        </div>
+      </div>
+    </section>
+    <section id="start-screen" class="screen">
+      <div class="screen-card">
+        <div class="eyebrow">A FIRST-PERSON HORROR EXPERIENCE</div>
+        <h1>اهرب من<br><em>الظلام</em></h1>
+        <p>المستشفى مهجور... لكنك لست وحدك.</p>
+        <button id="start-button" class="primary">ابدأ الكابوس</button>
+        <div class="controls-hint desktop-controls">W A S D للحركة · E للتفاعل · F للكشاف · Shift للركض · Tab للمهام · Esc للإيقاف</div>
+        <div class="controls-hint mobile-controls-hint">اسحب الشاشة للنظر · استخدم عصا الحركة والأزرار أسفل الشاشة</div>
+      </div>
+    </section>
+    <section id="pause-screen" class="screen hidden">
+      <div class="screen-card compact"><div class="eyebrow">PAUSED</div><h1>توقف مؤقت</h1><button id="resume-button" class="primary">العودة للعبة</button><button id="restart-button" class="secondary">إعادة اللعب</button></div>
+    </section>
+    <section id="end-screen" class="screen hidden">
+      <div class="screen-card compact"><div class="eyebrow">THE NIGHT IS OVER</div><h1 id="end-title">انتهت الرحلة</h1><p id="end-message"></p><button id="again-button" class="primary">العب مجدداً</button></div>
+    </section>
+    <div id="tab-overlay" class="hidden"><div class="tab-card"><h2>سجل المهام</h2><div id="full-quest-list"></div><small>اضغط Tab للإغلاق</small></div></div>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

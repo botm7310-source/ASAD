@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap');
+:root{color-scheme:dark;--red:#a52b32;--muted:#9b9aa1}
+*{box-sizing:border-box}html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#050609;color:#eee;font-family:'Rajdhani','Amiri',sans-serif}
+#game-canvas{display:block;width:100%;height:100%;outline:0}
+.screen{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(18,20,26,.76),rgba(0,0,0,.96));z-index:10;padding:20px}
+.hidden{display:none!important}.screen-card{width:min(560px,94vw);text-align:center;padding:46px 34px;border:1px solid #5b3538;background:linear-gradient(145deg,rgba(23,23,28,.94),rgba(7,8,12,.96));box-shadow:0 24px 90px #000;border-radius:8px}
+.eyebrow{font:600 12px 'Rajdhani';letter-spacing:3px;color:#a75a5d}.screen h1{font:700 clamp(48px,9vw,88px)/.95 'Amiri',serif;margin:22px 0 14px;text-shadow:0 4px 30px #8d171d}.screen h1 em{font-style:normal;color:#a92e35}.screen p{color:#bbb;font-size:18px}
+button{font:700 17px 'Amiri',serif;cursor:pointer;border:0;border-radius:4px;padding:12px 28px;margin:10px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.2)}.primary{background:#8f242b;color:white;box-shadow:0 8px 30px #64151b66}.secondary{background:#292a30;color:#ddd;border:1px solid #555}
+.controls-hint{font-size:12px;color:#777;margin-top:24px;line-height:2}.compact{max-width:420px}.compact h1{font-size:48px}
+#vignette{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse,transparent 42%,rgba(0,0,0,.75) 100%)}
+#film-grain{position:absolute;inset:-50%;pointer-events:none;z-index:3;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+#damage-flash{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(ellipse,transparent 20%,rgba(120,0,0,.7));opacity:0;transition:opacity .15s}
+.mobile-controls-hint,#mobile-controls{display:none}
+@media (pointer:coarse),(hover:none){
+  .desktop-controls{display:none}
+  .mobile-controls-hint{display:block}
+  #game-canvas{touch-action:none}
+  #mobile-controls{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
+  #touch-move{position:absolute;left:16px;bottom:28px;width:132px;height:132px;border:1px solid #ffffff44;border-radius:50%;background:#090a0d99;pointer-events:auto;touch-action:none}
+  #touch-knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:#8f242bcc;border:1px solid #d68589;transform:translate(-50%,-50%);pointer-events:none}
+  .touch-actions{position:absolute;right:12px;bottom:24px;display:grid;grid-template-columns:repeat(2,64px);gap:8px;pointer-events:auto}
+  .touch-button{width:64px;height:50px;margin:0;padding:4px;background:#151419dd;border:1px solid #8c3035;color:#eee;font-size:14px;touch-action:none}
+  #mobile-pause-button{grid-column:span 2;width:100%;height:38px}
+}
